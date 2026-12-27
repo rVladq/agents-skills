@@ -1,5 +1,7 @@
 # Agent Skills
 
+Skills such as `dotnet-project-setup` contain agent guidelines (AGENTS.md) for that specific framework.
+
 Use these easily by symlinking to the proper agents skill directory.
 
 ## Codex
