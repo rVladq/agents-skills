@@ -38,6 +38,7 @@ Pragmatic Clean Architecture, not rigid ceremony:
 - Use explicit, strongly typed return types. Avoid anonymous objects, `object`, `dynamic`, and untyped dictionaries for structured return values.
 - Return domain types from domain and application methods when the result represents a business entity or value object. Use scalar return types for simple answers and named result types for methods that return multiple values. Define DTOs where a boundary needs its own contract.
 - Represent entities as named, strongly typed C# classes with explicitly typed properties.
+- When an application workflow creates a domain entity, accept a named, use-case-specific command that carries the required inputs, such as `CreatePerson(CreatePersonCommand command)`. The workflow owns creation and constructs the entity through its domain constructor or factory, where its invariants are enforced.
 - Keep each class definition in one file. Do not use `partial` to split a class definition across files.
 - Keep short, self-explanatory declarative expressions/LINQ inline; extract helpers to name meaningful rules or enforce shared conventions.
 - Keep workflow steps explicit and sequential in coordinating methods; avoid wrapping simple sequences in delegate-based helpers (`Func<...>`).
