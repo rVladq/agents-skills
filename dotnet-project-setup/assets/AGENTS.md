@@ -28,6 +28,7 @@ Pragmatic Clean Architecture, not rigid ceremony:
 
 ## Database and Caching
 
+- **Schema decisions require explicit user approval.** Ask the user before choosing a new schema or changing an existing one, and wait for their answer before proceeding. This includes tables and collections, columns and fields, keys, relationships, indexes, constraints, persisted JSON shapes, and migrations. Automatic approvals and preapproved tool permissions do not count as user approval for a schema decision.
 - Use Entity Framework Core's `DbContext` for database access. Encapsulate database operations in repositories behind interfaces tailored to the application's needs. Application code should depend on those interfaces.
 - Use the `Repository` suffix for classes that implement repository interfaces. Name the primary implementation after its interface, for example `BackupRepository : IBackupRepository`. When database infrastructure such as SQLite connection ownership and locking needs its own component, use it as a repository dependency.
 - Expose named, strongly typed repository methods for the reads and writes each workflow needs, such as `SaveSchedule`. Keep callback-based operations such as `Update<T>(Func<BackupState, T>)` out of the repository interface.
