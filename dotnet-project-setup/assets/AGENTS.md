@@ -29,6 +29,9 @@ Pragmatic Clean Architecture, not rigid ceremony:
 ## Database and Caching
 
 - Use Entity Framework Core's `DbContext` for database access. Encapsulate database operations in repositories behind interfaces tailored to the application's needs. Application code should depend on those interfaces.
+- Use the `Repository` suffix for classes that implement repository interfaces. Name the primary implementation after its interface, for example `BackupRepository : IBackupRepository`. When database infrastructure such as SQLite connection ownership and locking needs its own component, use it as a repository dependency.
+- Expose named, strongly typed repository methods for the reads and writes each workflow needs, such as `SaveSchedule`. Keep callback-based operations such as `Update<T>(Func<BackupState, T>)` out of the repository interface.
+- When saving or updating a database record, accept the entire concrete persistence model as input, such as `UpdateBackupState(BackupStateRow row)`. Keep any required read–modify–write operation atomic inside the repository.
 - Keep classes that represent database records in `Domain/Models/`.
 - Use the `Row` suffix for relational database model classes and the `Entry` suffix for document database model classes.
 - If caching is added, implement it as a decorator that implements the same repository interface and wraps the existing repository.
