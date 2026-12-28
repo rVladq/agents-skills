@@ -30,6 +30,7 @@ Pragmatic Clean Architecture, not rigid ceremony:
 
 - Use Entity Framework Core's `DbContext` for database access. Encapsulate database operations in repositories behind interfaces tailored to the application's needs. Application code should depend on those interfaces.
 - Keep classes that represent database records in `Domain/Models/`.
+- Use the `Row` suffix for relational database model classes and the `Entry` suffix for document database model classes.
 - If caching is added, implement it as a decorator that implements the same repository interface and wraps the existing repository.
 
 ## Development Guidelines
